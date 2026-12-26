@@ -1,0 +1,55 @@
+VERSION "1.0"
+
+NS_ :
+
+BS_:
+
+BU_: BMS PCS TMS BENCH MONITOR
+
+BO_ 256 BMS_Pack: 7 BMS
+ SG_ PackVoltage : 0|16@1+ (0.1,0) [0|2000] "V" MONITOR
+ SG_ PackCurrent : 16|16@1- (0.1,0) [-3000|3000] "A" MONITOR
+ SG_ ChargeLevel : 32|16@1+ (0.01,0) [0|100] "%" MONITOR
+ SG_ PackCounter : 48|8@1+ (1,0) [0|255] "" MONITOR
+
+BO_ 257 BMS_Temps: 5 BMS
+ SG_ CellTempAvg : 0|16@1- (0.01,0) [-40|120] "degC" MONITOR
+ SG_ CellTempMax : 16|16@1- (0.01,0) [-40|120] "degC" MONITOR
+ SG_ TempCounter : 32|8@1+ (1,0) [0|255] "" MONITOR
+
+BO_ 272 BMS_Cells_A: 8 BMS
+ SG_ Cell01 : 0|16@1+ (0.0001,0) [0|5] "V" MONITOR
+ SG_ Cell02 : 16|16@1+ (0.0001,0) [0|5] "V" MONITOR
+ SG_ Cell03 : 32|16@1+ (0.0001,0) [0|5] "V" MONITOR
+ SG_ Cell04 : 48|16@1+ (0.0001,0) [0|5] "V" MONITOR
+
+BO_ 273 BMS_Cells_B: 8 BMS
+ SG_ Cell05 : 0|16@1+ (0.0001,0) [0|5] "V" MONITOR
+ SG_ Cell06 : 16|16@1+ (0.0001,0) [0|5] "V" MONITOR
+ SG_ Cell07 : 32|16@1+ (0.0001,0) [0|5] "V" MONITOR
+ SG_ Cell08 : 48|16@1+ (0.0001,0) [0|5] "V" MONITOR
+
+BO_ 274 BMS_Cells_C: 8 BMS
+ SG_ Cell09 : 0|16@1+ (0.0001,0) [0|5] "V" MONITOR
+ SG_ Cell10 : 16|16@1+ (0.0001,0) [0|5] "V" MONITOR
+ SG_ Cell11 : 32|16@1+ (0.0001,0) [0|5] "V" MONITOR
+ SG_ Cell12 : 48|16@1+ (0.0001,0) [0|5] "V" MONITOR
+
+BO_ 512 PCS_Power: 5 PCS
+ SG_ PowerRequest : 0|16@1- (0.1,0) [-1500|1500] "kW" MONITOR
+ SG_ PowerActual : 16|16@1- (0.1,0) [-1500|1500] "kW" MONITOR
+ SG_ PowerCounter : 32|8@1+ (1,0) [0|255] "" MONITOR
+
+BO_ 768 TMS_Cooling: 5 TMS
+ SG_ CoolantTemp : 0|16@1- (0.01,0) [-40|120] "degC" MONITOR
+ SG_ OutsideTemp : 16|16@1- (0.01,0) [-40|80] "degC" MONITOR
+ SG_ CoolCounter : 32|8@1+ (1,0) [0|255] "" MONITOR
+
+BO_ 1792 BENCH_Clock: 4 BENCH
+ SG_ Seconds : 0|32@1+ (1,0) [0|4294967295] "s" MONITOR
+
+CM_ "Made up for the Big Battery Black Box project. Not any manufacturer's message set.";
+CM_ BU_ BMS "Battery management: cells, charge level and cell temperatures";
+CM_ BU_ PCS "Power conversion: the inverter";
+CM_ BU_ TMS "Thermal management: the cooling loop";
+CM_ BU_ BENCH "Test bench clock, sent after every step so a run can go faster than real time";
