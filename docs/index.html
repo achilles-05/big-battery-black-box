@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Battery Black Box</title>
+<meta name="description" content="A flight recorder for Victoria's giant batteries: replay a real start-up, then diagnose a virtual battery.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23e8590c'/><path d='M3 11h3V8h3V5h4' stroke='white' stroke-width='2' fill='none'/></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap bar"><a class="brand" href="#top">Big Battery Black Box</a>
+<nav><a href="#replay">Replay</a><a href="#response">Response</a><a href="#break">Break it</a><a href="#test">The test</a><a href="#method">Method</a></nav></div></header>
+<main class="wrap" id="top">
+<section class="hero"><h1>Did the third battery come online faster than the first?</h1>
+<p id="answer" class="lead">Loading the recordings…</p>
+<p class="small">The Melbourne Renewable Energy Hub is three 200 MW batteries on one site. This page replays how each one came to life, using the public readings of AEMO, the market operator. Independent student project, not connected with the site, its owners or its suppliers.</p></section>
+
+<section id="replay"><h2><b>1</b> Replay</h2>
+<p>Bars show the highest output each battery held for half an hour that day, charging or discharging. The line is its best so far.</p>
+<div class="row"><button id="play" class="go">Play</button><input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Position in the replay">
+<div class="seg" role="group" aria-label="Timeline"><button data-mode="calendar" class="on">By date</button><button data-mode="own">From first output</button></div></div>
+<p id="when" class="when" aria-live="off"></p>
+<canvas id="c-replay" height="420" role="img" aria-label="Daily held output of the three batteries during start-up"></canvas>
+<div id="facts" class="cards three"></div>
+<p class="note" id="replay-note"></p></section>
+
+<section id="response"><h2><b>2</b> Response</h2>
+<p>Every four seconds: what the battery did, against its dispatch path (AEMO's scheduled output, moment by moment).</p>
+<div class="row"><label>Battery <select id="r-unit"><option value="0">A1</option><option value="1">A2</option><option value="2" selected>A3</option></select></label>
+<label>Day <select id="r-day"></select></label><span id="r-gap" class="small"></span></div>
+<p class="small">Whole day, 4 am to 4 am. Click or drag to choose five minutes.</p>
+<canvas id="c-day" height="130" role="img" aria-label="Output across the whole day"></canvas>
+<div class="row"><button id="r-prev">Earlier</button><button id="r-next">Later</button><strong id="r-when"></strong></div>
+<canvas id="c-five" height="260" role="img" aria-label="Measured output and dispatch path over five minutes"></canvas>
+<div class="cards two"><div class="card"><h3>Sudden drops</h3><p class="small">The battery was following its path, then fell by 40 MW or more within 12 seconds while the path barely moved.</p><div id="drops"></div></div>
+<div class="card"><h3>Energy back for each 100 units put in</h3><div id="eff"></div><p class="small" id="eff-note"></p></div></div>
+<p class="note">A gap or a drop is not a fault. Batteries are also paid to move off their path to steady the grid's frequency, and this data does not say why an output changed.</p></section>
+
+<section id="break"><h2><b>3</b> Break it <span class="tag">Simulated</span></h2>
+<p>This battery does not exist. It is a small physics model that talks over a virtual CAN bus, using messages designed for this project. Take a mystery run and work out what went wrong, or pick a fault to see how it looks.</p>
+<div class="row"><button id="mystery" class="go">Give me a mystery run</button><span class="small">or show me:</span><span id="picks" class="row tight"></span></div>
+<div id="stage" hidden>
+<div class="row"><button id="b-play">Pause</button><input id="b-scrub" type="range" min="1" max="480" value="1" aria-label="Position in the run"><strong id="b-when"></strong></div>
+<div class="lights" id="lights"></div>
+<div class="cards two tightc"><div><h3>Power, kW</h3><canvas id="c-power" height="170" role="img" aria-label="Requested and actual power"></canvas></div>
+<div><h3>Temperature, °C</h3><canvas id="c-temp" height="170" role="img" aria-label="Cell and coolant temperature"></canvas></div>
+<div><h3>Each cell against the middle cell, millivolts</h3><canvas id="c-cells" height="170" role="img" aria-label="Voltage difference of 12 cells"></canvas></div>
+<div><h3>Charge level, %</h3><canvas id="c-soc" height="170" role="img" aria-label="Charge level"></canvas></div></div>
+<div id="guess"><h3>What went wrong?</h3><div class="row" id="guesses"></div></div>
+<div id="verdict" aria-live="polite"></div></div></section>
+
+<section id="test"><h2><b>4</b> The test</h2><p id="t-lead" class="lead2"></p>
+<div class="scroll"><table id="t-table"></table></div>
+<h3>All 200 runs</h3><p class="small">Each square is one eight-hour run. Point at one, or tap it, for details.</p>
+<div id="grid"></div><p id="g-info" class="when"></p><div class="legend" id="g-legend"></div>
+<div id="misses"></div><p class="note" id="t-note"></p></section>
+
+<section id="method"><h2>Method and limits</h2>
+<ul>
+<li><b>Real data.</b> 5-minute output, dispatch and registration tables, and 4-second readings, from <a href="https://nemweb.com.au">AEMO's NEMweb</a>. The batteries are listed there as MREHA1, MREHA2 and MREHA3.</li>
+<li><b>First output</b> is the first reading above 2 MW, 1% of full power. <b>Full power</b> is 190 MW (95%) held for half an hour, so short spikes do not count.</li>
+<li><b>4-second data covers operation, not start-up.</b> AEMO keeps it public for about a year, so the start-up months were already gone. Readings that AEMO does not flag as good are left out and show as gaps.</li>
+<li><b>What a battery did, not why.</b> A pause can be weather, grid approvals, prices or the owner's choice. Nothing here says a real site was faulty.</li>
+<li><b>The virtual battery is simulated.</b> Its size, physics values and CAN messages are made up for this project and copy no manufacturer's design.</li>
+<li><b>The simulator and the diagnoser share the same basic equations.</b> The simulator varies each battery's hidden values, but a real battery would still be harder to diagnose than this test.</li>
+<li><b>One fault at a time.</b> The diagnoser knows four causes and has not been tested with two together.</li></ul>
+<p><a href="https://github.com/achilles-05/big-battery-black-box">Code, tests and instructions on GitHub</a></p></section>
+</main><footer class="wrap small">Source of real readings: AEMO, NEMweb. AEMO has not reviewed or endorsed this project. Independent, with no link to Tesla, Equis, SEC or AEMO.</footer>
+<script src="app.js"></script></body></html>

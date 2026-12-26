@@ -1,0 +1,30 @@
+:root{--ink:#1b1d20;--mute:#5d636b;--line:#d9d6cf;--bg:#f6f4ef;--card:#fff;--orange:#c94a06;--a1:#0067a5;--a2:#00805a;--a3:#c94a06}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1060px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--ink)}.bar{display:flex;gap:20px;align-items:center;justify-content:space-between;min-height:52px;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none}.brand{font-weight:700;border-left:12px solid #e8590c;padding-left:10px}nav{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}nav a:hover{text-decoration:underline}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;max-width:17em;text-wrap:balance}
+.hero{padding:56px 0 8px;border:0}.lead{font-size:20px;max-width:46em}.lead2{font-size:18px;max-width:46em}
+section{padding:40px 0;border-top:1px solid var(--line)}h2{font-size:28px;margin:0 0 8px}h2>b{color:var(--orange);margin-right:6px}h3{font-size:16px;margin:0 0 6px}
+p{max-width:46em;margin:0 0 12px}a{color:#0067a5}.small{font-size:14px;color:var(--mute)}.note{border-left:3px solid var(--orange);padding-left:12px;font-size:15px;margin-top:18px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.tight{gap:6px;margin:0}.row input[type=range]{flex:1;min-width:140px;accent-color:var(--orange);height:32px}
+button,select{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:1px solid #aaa69c;border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}.go{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:600}:focus-visible{outline:3px solid #0067a5;outline-offset:2px}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}.seg .on,.on{background:var(--ink);color:#fff}
+canvas{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:6px}#c-day{cursor:crosshair;touch-action:pan-y}
+.when{font-variant-numeric:tabular-nums;font-weight:600;min-height:1.6em;margin:4px 0}
+.cards{display:grid;gap:16px;margin-top:18px}.three{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}.cards>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}.big{font-size:34px;font-weight:700;line-height:1.1}
+dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:12px 0 0;font-size:14px}dt{color:var(--mute)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:16px;gap:2px;margin-top:12px}.stack i{min-width:2px}
+.tag{font-size:13px;background:var(--ink);color:#fff;border-radius:4px;padding:3px 8px;vertical-align:middle}
+.lights{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin:4px 0 12px}.lights i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:#00805a}.lights .off i{background:#b3261e;border-radius:0}
+.tightc{margin-top:0}#guess{margin-top:20px}.ticket{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:20px;margin-top:16px}.ticket h3{font-size:20px}.ticket ul{margin:4px 0 12px;padding-left:20px}
+.rank{display:grid;grid-template-columns:11em 1fr 3em;gap:6px 10px;align-items:center;font-size:14px;margin:8px 0 14px}.rank i{display:block;height:10px;background:var(--orange)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto;margin:12px 0 24px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(20px,1fr));gap:4px;margin:10px 0}#grid button{min-height:20px;height:20px;padding:0;border:0;border-radius:3px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#drops button{display:block;width:100%;text-align:left;margin-top:6px;font-size:14px}#drops{max-height:260px;overflow:auto}
+footer{padding-top:20px;padding-bottom:50px;border-top:1px solid var(--line)}
+@media(max-width:760px){.three,.two{grid-template-columns:1fr}.bar{padding-top:8px;padding-bottom:8px;gap:4px}.hero{padding-top:32px}nav{gap:14px}.rank{grid-template-columns:8em 1fr 3em}}
